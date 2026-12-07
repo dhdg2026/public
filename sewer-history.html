@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大漢東宮社區污水下水道工程大事紀時間軸</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --accent-color: #2563eb;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --highlight-bg: #fef08a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 頁首與搜尋列 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border: none;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stats-bar {
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background-color: #e2e8f0;
+        }
+
+        /* 時間軸主體容器 */
+        .timeline {
+            position: relative;
+            max-width: 1140px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 中央垂直線 (桌面版) */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        /* 時間軸單一節點容器 */
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        /* 節點圓圈 */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            right: -9px;
+            background-color: white;
+            border: 4px solid var(--accent-color);
+            top: 24px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* 左側節點 */
+        .left {
+            left: 0;
+        }
+
+        /* 右側節點 */
+        .right {
+            left: 50%;
+        }
+
+        /* 左側箭頭 */
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 24px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid white;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent white;
+        }
+
+        /* 右側箭頭 */
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 24px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid white;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent white transparent transparent;
+        }
+
+        /* 右側圓圈位置修正 */
+        .right::after {
+            left: -9px;
+        }
+
+        /* 內容卡片 */
+        .content-card {
+            padding: 1.25rem;
+            background-color: var(--card-bg);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .date-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .source-tag {
+            background-color: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: pre-line;
+        }
+
+        .card-body {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            white-space: pre-line; /* 完整保留換行與原始文字格式 */
+            word-break: break-word;
+        }
+
+        /* 緊急事件或重要水災高亮提示邊框 */
+        .event-alert .content-card {
+            border-top-color: #dc2626;
+        }
+        .event-alert .date-badge {
+            background-color: #dc2626;
+        }
+
+        mark {
+            background-color: var(--highlight-bg);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* 回到頂部按鈕 */
+        #backToTop {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 99;
+        }
+
+        #backToTop:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 手機與平板響應式設計 (RWD) */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.25rem;
+            }
+
+            /* 垂直線移至左側 */
+            .timeline::after {
+                left: 24px;
+            }
+
+            /* 所有項目變為全寬並靠右排列 */
+            .timeline-item {
+                width: 100%;
+                padding-left: 54px;
+                padding-right: 12px;
+            }
+
+            /* 統一箭頭指向左側 */
+            .timeline-item::before {
+                left: 44px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+
+            /* 統一圓點位置至左側線上 */
+            .left::after, .right::after {
+                left: 15px;
+            }
+
+            /* 取消右側偏移 */
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>大漢東宮社區污水下水道工程時間軸</h1>
+    <p>會議紀錄、公文往返與現場會勘歷史紀事（民國95年－111年）</p>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="輸入關鍵字搜尋（例如：96.03.30、太乙、612、BA30、致正、存水彎...）">
+    </div>
+</header>
+
+<div class="stats-bar" id="statsBar">載入中...</div>
+
+<main class="timeline" id="timelineContainer"></main>
+
+<button id="backToTop" title="回到頂部">▲</button>
+
+<script>
+    // 原始資料（一字不改完整保留）
+    const timelineData = [
+        {
+            date: "95.01.11",
+            source: "第13屆\n第12次管委會紀錄",
+            content: "配合政府辦理污水進入下水道工程，委員會可；既有B3抽出至1F水溝得出水口連接或改變現有管道污水直接放流排入下水道"
+        },
+        {
+            date: "95.07.11",
+            source: "台北縣政府公文\n(北府水污字第0950495639號)",
+            content: "辦理板橋市污水下水道系統第一期支（分）管及用戶接管工程。監造中鼎工程，承商慶耀營造（一、二標）、偉邦營造（四標）。為調查各社區污水機械排放管出水口位置，本府委託監造單位全權負責辦理調查及說明等相關事宜。\n本工程下游端將完成之際，將辦理用戶接管工程。洽詢污水接管出水口位置，及說明其他配合相關事宜，內部改管修繕涉及私權，概不指定廠商。"
+        },
+        {
+            date: "95.07.12",
+            source: "第14屆\n第2次管委會紀錄",
+            content: "討論化糞池污水管及廢水管配合政府政策，研議改重力流施工排放至下水道。決議專案配合施工以改善地下三樓環境、解決浴室臭味。因工程費超出委員會權限，規劃完成後公告住戶以完備法定程序。"
+        },
+        {
+            date: "96.01.10",
+            source: "第14屆\n第5次管委會紀錄",
+            content: "1. 報告下水道工程施工造成地下三樓（A5車位邊）滲水，中鼎所屬包商某先生至現場會勘，承諾查明後由該公司協助處理。\n2. 討論停用社區化糞池、改重力流直接排放至下水道工程。中鼎說明污水可由地下二樓排放至萬板路陰井。評估可解決浴室臭味，決議請某住戶協助規劃，於下次會議提出方式及預算。"
+        },
+        {
+            date: "96.01.29",
+            source: "管委會陳情函\n王月明議員",
+            content: "陳情指出政府接管工程未召開說明會。社區建於民國80年，地下一樓為私有專有部分無法穿過，必須由地下二樓鑿孔排放；但政府設置之地下管路僅4.5公尺深，導致排放斜度不足。擬改由萬板路支管接管（深約5公尺），但中鼎以僅限地下3公尺以上接管為由拒絕，要求社區自行處理，請求議員協助。"
+        },
+        {
+            date: "96.03.13",
+            source: "現場會勘紀錄",
+            content: "台北縣政府會同監造單位（中鼎工程）、承商（慶糧營造）及大漢東宮總幹事、主委辦理現場會勘。"
+        },
+        {
+            date: "96.03.14",
+            source: "第14屆\n第6次管委會紀錄",
+            content: "討論污水排放案。說明3月13日會勘後，建議不採行地下二樓引出方案，改由魚池後方配合明年的二期標案施作。縣府要求社區提供工程詳細圖面以供研議。決議待縣府調查會後再議定確切排放口位置，請某住戶先期協助排放管線規劃。"
+        },
+        {
+            date: "96.03.23",
+            source: "台北縣政府開會通知單\n(北府水污字第0960175673號)",
+            content: "訂於96年3月30日上午10時召開「研商大漢東宮社區接入板橋市污水下水道系統第一期支（分）管及用戶接管工程第一標會議」。地點在水利及下水道局西會議室。備註請中鼎工程設計及監造單位出席。"
+        },
+        {
+            date: "96.03.30",
+            source: "新北市府水利局\n研商會議紀錄",
